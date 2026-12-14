@@ -1,0 +1,337 @@
+/*
+ * GF(2^m) uygulamasi temasi.
+ * Kagit   #F1F3F0   zemin
+ * Murekkep #16323A  metin ve birincil eylem
+ * Sonuk   #5D7176   ikincil metin
+ * Cizgi   #D3DAD6   ayiricilar
+ * Safran  #E0A526   bit = 1
+ * Hata    #B3261E
+ */
+
+.root {
+    -paper: #F1F3F0;
+    -sheet: #FBFCFA;
+    -ink: #16323A;
+    -ink-soft: #2C4E57;
+    -muted: #5D7176;
+    -line: #D3DAD6;
+    -saffron: #E0A526;
+    -saffron-deep: #A87708;
+    -error: #B3261E;
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+    -fx-text-fill: -ink;
+    -fx-background-color: -paper;
+    -fx-focus-color: -saffron-deep;
+    -fx-faint-focus-color: transparent;
+    -fx-accent: -ink;
+}
+
+.label { -fx-text-fill: -ink; }
+
+/* ---------- yazi rolleri ---------- */
+.math { -fx-font-family: "Cambria"; -fx-font-size: 18px; }
+.mono { -fx-font-family: "Consolas"; -fx-font-size: 15px; }
+.muted { -fx-text-fill: -muted; }
+.faded { -fx-opacity: 0.45; }
+.strong { -fx-font-weight: bold; }
+
+/* ---------- ust bolum ---------- */
+.header-wrap {
+    -fx-background-color: -sheet;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.header { -fx-padding: 22 32 14 32; }
+
+.field-title {
+    -fx-font-family: "Cambria";
+    -fx-font-size: 46px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+.field-poly {
+    -fx-font-family: "Cambria";
+    -fx-font-size: 22px;
+    -fx-text-fill: -ink-soft;
+}
+.chip {
+    -fx-font-size: 13px;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-width: 1;
+}
+.chip-ok {
+    -fx-text-fill: -ink;
+    -fx-background-color: #E4ECE8;
+    -fx-border-color: #B9C9C1;
+}
+.chip-warn {
+    -fx-text-fill: #6B4A05;
+    -fx-background-color: #F7EBCB;
+    -fx-border-color: #E3C77E;
+}
+
+.input-label { -fx-text-fill: -muted; -fx-font-size: 13px; }
+.input-label.math { -fx-font-size: 20px; -fx-text-fill: -ink; -fx-font-style: italic; }
+
+.error-text { -fx-text-fill: -error; -fx-font-size: 14px; }
+
+/* ---------- girdiler ---------- */
+.text-field, .text-area {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: -line;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-text-fill: -ink;
+    -fx-highlight-fill: #F3DFA6;
+    -fx-highlight-text-fill: -ink;
+}
+.text-field { -fx-padding: 8 10 8 10; }
+.text-field:focused, .text-area:focused {
+    -fx-border-color: -ink;
+    -fx-border-width: 2;
+}
+.text-area .content { -fx-background-color: white; -fx-padding: 8; }
+.poly-input, .operand-input, .matrix-input {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 16px;
+}
+
+.preview { -fx-font-size: 17px; -fx-text-fill: -ink-soft; }
+.preview-bad { -fx-text-fill: -error; -fx-font-family: "Segoe UI"; -fx-font-size: 13px; }
+
+/* ---------- dugmeler ---------- */
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+    -fx-font-size: 15px;
+}
+.button.primary {
+    -fx-background-color: -ink;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.button.primary:hover { -fx-background-color: -ink-soft; }
+.button.primary:pressed { -fx-background-color: #0C2228; }
+.button:focused {
+    -fx-border-color: -saffron;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+    -fx-border-insets: -3;
+}
+
+/* ---------- sekme gezintisi ---------- */
+.nav { -fx-padding: 0 28 0 28; }
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-padding: 10 16 10 16;
+    -fx-text-fill: -muted;
+    -fx-font-size: 15px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-cursor: hand;
+}
+.nav-button:hover { -fx-text-fill: -ink; }
+.nav-button:selected {
+    -fx-text-fill: -ink;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent -saffron transparent;
+}
+.nav-button:focused {
+    -fx-background-color: #EEF0EC;
+}
+
+/* ---------- sayfa ---------- */
+.content { -fx-background-color: -paper; }
+.page { -fx-padding: 26 32 26 32; }
+.section-title { -fx-font-size: 20px; -fx-font-weight: bold; }
+
+.side-panel {
+    -fx-padding: 0 0 0 26;
+    -fx-border-color: transparent transparent transparent -line;
+    -fx-border-width: 0 0 0 1;
+}
+.power-lhs { -fx-font-weight: bold; }
+
+.plain-scroll, .plain-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.plain-scroll { -fx-padding: 0; -fx-background-insets: 0; }
+
+/* ---------- bit hucreleri ---------- */
+.bit {
+    -fx-min-width: 22; -fx-pref-width: 22; -fx-max-width: 22;
+    -fx-min-height: 22; -fx-pref-height: 22; -fx-max-height: 22;
+    -fx-alignment: center;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 12px;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-border-width: 1;
+}
+.bit-off {
+    -fx-background-color: white;
+    -fx-border-color: #C3CDC8;
+    -fx-text-fill: #9AAAA4;
+}
+.bit-on {
+    -fx-background-color: -saffron;
+    -fx-border-color: -saffron-deep;
+    -fx-text-fill: #3A2900;
+    -fx-font-weight: bold;
+}
+.bit-large {
+    -fx-min-width: 30; -fx-pref-width: 30; -fx-max-width: 30;
+    -fx-min-height: 30; -fx-pref-height: 30; -fx-max-height: 30;
+    -fx-font-size: 15px;
+}
+
+/* ---------- eleman tablosu ---------- */
+.element-table {
+    -fx-background-color: -sheet;
+    -fx-border-color: -line;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+}
+.element-table .column-header-background {
+    -fx-background-color: -sheet;
+    -fx-border-color: transparent transparent -ink transparent;
+    -fx-border-width: 0 0 2 0;
+}
+.element-table .column-header, .element-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 40;
+}
+.element-table .column-header .label {
+    -fx-text-fill: -muted;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+    -fx-padding: 0 0 0 6;
+}
+.element-table .table-row-cell {
+    -fx-background-color: -sheet;
+    -fx-cell-size: 38;
+    -fx-border-color: transparent transparent #E6EBE8 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.element-table .table-row-cell.group-end {
+    -fx-border-color: transparent transparent #9FB0A9 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+.element-table .table-row-cell:hover { -fx-background-color: #EEF2EF; }
+.element-table .table-row-cell:selected { -fx-background-color: #F6E9C4; }
+.element-table .table-row-cell:selected .label { -fx-text-fill: -ink; }
+.element-table .table-cell { -fx-padding: 0 8 0 8; -fx-alignment: center-left; }
+
+/* ---------- carpim sonucu ---------- */
+.op-sign {
+    -fx-font-family: "Cambria";
+    -fx-font-size: 30px;
+    -fx-text-fill: -muted;
+    -fx-padding: 0 0 38 0;
+}
+.equation { -fx-font-size: 28px; }
+.form-name { -fx-font-style: italic; -fx-font-size: 20px; -fx-min-width: 54; }
+.form-hex { -fx-font-size: 22px; -fx-font-weight: bold; -fx-min-width: 40; }
+.forms {
+    -fx-padding: 18 22 18 22;
+    -fx-background-color: -sheet;
+    -fx-border-color: -line;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.steps {
+    -fx-padding: 14 22 14 22;
+    -fx-background-color: -sheet;
+    -fx-border-color: -line;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.steps-head { -fx-text-fill: -muted; -fx-font-size: 13px; -fx-font-weight: bold; }
+.tag-add { -fx-text-fill: -saffron-deep; -fx-font-weight: bold; }
+
+/* ---------- matris ---------- */
+.matrix-bracket {
+    -fx-border-color: -ink;
+    -fx-border-width: 0 3 0 3;
+    -fx-padding: 4 6 4 6;
+}
+.matrix-cell {
+    -fx-padding: 12 20 12 20;
+    -fx-min-width: 120;
+    -fx-alignment: center;
+}
+.cell-hex { -fx-font-size: 24px; -fx-font-weight: bold; }
+.cell-poly { -fx-font-size: 15px; -fx-text-fill: -muted; }
+
+/* ---------- matris adimlari ---------- */
+.small-math { -fx-font-size: 15px; }
+.sum-rule {
+    -fx-min-height: 2; -fx-pref-height: 2; -fx-max-height: 2;
+    -fx-background-color: -ink;
+}
+.sum-hex { -fx-text-fill: -saffron-deep; -fx-font-size: 17px; }
+
+/* ---------- Rabin testi ---------- */
+.chip-bad {
+    -fx-text-fill: white;
+    -fx-background-color: #B3261E;
+    -fx-border-color: #8C1D17;
+}
+.verdict {
+    -fx-padding: 16 22 16 22;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 0 0 0 5;
+}
+.verdict-ok { -fx-background-color: #E4ECE8; -fx-border-color: -ink; }
+.verdict-bad { -fx-background-color: #F6E3E1; -fx-border-color: -error; }
+.factor-line { -fx-font-size: 22px; }
+
+.step-title { -fx-font-size: 16px; -fx-font-weight: bold; }
+.sub-block {
+    -fx-padding: 10 0 4 14;
+    -fx-border-color: transparent transparent transparent -line;
+    -fx-border-width: 0 0 0 3;
+}
+.mark {
+    -fx-min-width: 26; -fx-min-height: 26;
+    -fx-alignment: center;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 13;
+    -fx-text-fill: white;
+}
+.mark-ok { -fx-background-color: -ink; }
+.mark-bad { -fx-background-color: -error; }
+.chain-key { -fx-font-weight: bold; -fx-text-fill: -ink; }
+.mono.chain-key { -fx-text-fill: -saffron-deep; }
+
+.hyperlink.why-link {
+    -fx-text-fill: -ink;
+    -fx-underline: true;
+    -fx-padding: 0;
+    -fx-font-size: 14px;
+}
+.hyperlink.why-link:focused { -fx-border-color: -saffron; -fx-border-width: 0 0 2 0; }
+
+/* ---------- bos / hata durumu ---------- */
+.empty-title { -fx-font-size: 18px; -fx-font-weight: bold; }
+
+/* ---------- kaydirma cubugu ---------- */
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #C3CDC8; -fx-background-radius: 4; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
