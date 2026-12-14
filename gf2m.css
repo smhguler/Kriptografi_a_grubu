@@ -96,6 +96,11 @@
     -fx-border-width: 2;
 }
 .text-area .content { -fx-background-color: white; -fx-padding: 8; }
+.text-field.input-error, .text-field.input-error:focused {
+    -fx-border-color: -error;
+    -fx-border-width: 2;
+    -fx-background-color: #FDF3F2;
+}
 .poly-input, .operand-input, .matrix-input {
     -fx-font-family: "Consolas";
     -fx-font-size: 16px;

@@ -26,6 +26,8 @@ public class GF2mFX extends Application {
     private final Label fieldTitle = new Label();
     private final Label fieldPoly = new Label();
     private final Label polyError = new Label();
+    private final TextField mInput = new TextField("4");
+    private final TextField polyInput = new TextField("x^4+x+1");
     private final Hyperlink whyLink = new Hyperlink("Neden indirgenebilir olduğunu göster");
     private long rejected;               // reddedilen son polinom
 
@@ -110,7 +112,7 @@ public class GF2mFX extends Application {
         stage.setMinHeight(640);
         stage.setScene(scene);
 
-        applyField("x^4+x+1");
+        applyField(mInput.getText(), polyInput.getText());
         ((ToggleButton) nav.getToggles().get(0)).setSelected(true);
         stage.show();
     }
@@ -121,28 +123,42 @@ public class GF2mFX extends Application {
 
         VBox ident = new VBox(2, fieldTitle, fieldPoly);
 
-        TextField polyInput = new TextField("x^4+x+1");
+        mInput.getStyleClass().add("poly-input");
+        mInput.setPrefColumnCount(3);
+        mInput.setPromptText("4");
         polyInput.getStyleClass().add("poly-input");
         polyInput.setPrefColumnCount(18);
         polyInput.setPromptText("x^4+x+1, 0x13 veya 19");
         Button apply = new Button("Cismi kur");
         apply.getStyleClass().add("primary");
         apply.setDefaultButton(false);
-        Runnable run = () -> applyField(polyInput.getText());
+        Runnable run = () -> applyField(mInput.getText(), polyInput.getText());
         apply.setOnAction(e -> run.run());
         polyInput.setOnAction(e -> run.run());
+        mInput.setOnAction(e -> run.run());
+        // kullanici yazmaya baslayinca kirmizi cerceveyi kaldir
+        mInput.textProperty().addListener((o, a, b) -> mInput.getStyleClass().remove("input-error"));
+        polyInput.textProperty().addListener((o, a, b) -> polyInput.getStyleClass().remove("input-error"));
 
-        Label inLabel = new Label("İndirgenemez polinom");
+        Label mLabel = new Label("m");
+        mLabel.getStyleClass().add("input-label");
+        mLabel.setLabelFor(mInput);
+        Label inLabel = new Label("İndirgenemez polinom f(x), derecesi m");
         inLabel.getStyleClass().add("input-label");
         inLabel.setLabelFor(polyInput);
         polyError.getStyleClass().add("error-text");
         polyError.setWrapText(true);
-        polyError.setMaxWidth(420);
+        polyError.setMaxWidth(460);
         whyLink.getStyleClass().add("why-link");
         whyLink.setVisible(false);
         whyLink.setManaged(false);
         whyLink.setOnAction(e -> openRabinFor(rejected));
-        VBox input = new VBox(6, inLabel, new HBox(8, polyInput, apply), polyError, whyLink);
+        HBox fields = new HBox(8,
+                new VBox(6, mLabel, mInput),
+                new VBox(6, inLabel, polyInput),
+                apply);
+        fields.setAlignment(Pos.BOTTOM_LEFT);
+        VBox input = new VBox(6, fields, polyError, whyLink);
 
         Region grow = new Region();
         HBox.setHgrow(grow, Priority.ALWAYS);
@@ -179,18 +195,56 @@ public class GF2mFX extends Application {
         return b;
     }
 
-    private void applyField(String text) {
+    /** Girdi hatasi; hangi kutunun kirmizi cerceve alacagini da tasir. */
+    private static class FieldError extends IllegalArgumentException {
+        final TextField where;
+        FieldError(TextField where, String msg) {
+            super(msg);
+            this.where = where;
+        }
+    }
+
+    private void applyField(String mText, String polyText) {
         whyLink.setVisible(false);
         whyLink.setManaged(false);
+        mInput.getStyleClass().remove("input-error");
+        polyInput.getStyleClass().remove("input-error");
         try {
-            long p = GF2mApp.parse(text);
+            // --- m kontrolu ---
+            String ms = mText.trim();
+            if (ms.isEmpty()) throw new FieldError(mInput, "m değerini gir (örneğin 4).");
+            int mm;
+            try {
+                mm = Integer.parseInt(ms);
+            } catch (NumberFormatException ex) {
+                throw new FieldError(mInput, "m pozitif bir tam sayı olmalı, \"" + ms + "\" geçerli değil.");
+            }
+            if (mm < 1 || mm > 62) throw new FieldError(mInput, "m, 1 ile 62 arasında olmalı (girilen: " + mm + ").");
+
+            // --- polinom kontrolu ---
+            if (polyText.trim().isEmpty()) throw new FieldError(polyInput, "İndirgenemez polinomu gir (örneğin x^4+x+1).");
+            long p;
+            try {
+                p = GF2mApp.parse(polyText);
+            } catch (IllegalArgumentException ex) {
+                throw new FieldError(polyInput, ex.getMessage());
+            }
             int d = GF2mApp.deg(p);
-            if (d < 1 || d > 62) throw new IllegalArgumentException("Derece 1 ile 62 arasında olmalı.");
+            if (d < 1) throw new FieldError(polyInput, "Polinom sabit olamaz (" + pretty(p) + "); en az x içermeli.");
+
+            // --- m ile polinomun derecesi uyusuyor mu ---
+            if (d != mm) {
+                throw new FieldError(polyInput, "Uyuşmazlık: m = " + mm + " ama f(x) = " + pretty(p)
+                        + " polinomunun derecesi " + d + ". GF(2" + sup(mm) + ") için " + mm
+                        + ". dereceden bir polinom gir ya da m'yi " + d + " yap.");
+            }
+
+            // --- indirgenemezlik ---
             if (!GF2mApp.isIrreducible(p)) {
                 rejected = p;
                 whyLink.setVisible(true);
                 whyLink.setManaged(true);
-                throw new IllegalArgumentException(pretty(p) + " indirgenebilir, cisim kurmak için kullanılamaz.");
+                throw new FieldError(polyInput, pretty(p) + " indirgenebilir, cisim kurmak için kullanılamaz.");
             }
             f = p;
             m = d;
@@ -199,8 +253,9 @@ public class GF2mFX extends Application {
             fieldTitle.setText("GF(2" + sup(m) + ")");
             fieldPoly.setText("f(x) = " + pretty(f));
             refreshCurrent.run();
-        } catch (IllegalArgumentException ex) {
+        } catch (FieldError ex) {
             polyError.setText(ex.getMessage());
+            if (!ex.where.getStyleClass().contains("input-error")) ex.where.getStyleClass().add("input-error");
         }
     }
 
@@ -539,7 +594,7 @@ public class GF2mFX extends Application {
                                 + " matris. Her hücrede üstte onaltılık, altta polinom."),
                         matrixGrid(C));
             } catch (IllegalArgumentException ex) {
-                err.setText(ex.getMessage().replace("Gecersiz", "Geçersiz"));
+                err.setText(ex.getMessage());
                 result.getChildren().setAll(emptyState("Sonuç burada görünecek.",
                         "Hatalı girdiyi düzeltip tekrar hesapla."));
             }
@@ -703,7 +758,7 @@ public class GF2mFX extends Application {
                 if (n < 1 || n > 62) throw new IllegalArgumentException("Derece 1 ile 62 arasında olmalı.");
                 result.getChildren().setAll(rabinResult(p));
             } catch (IllegalArgumentException ex) {
-                err.setText(ex.getMessage().replace("Gecersiz", "Geçersiz"));
+                err.setText(ex.getMessage());
                 result.getChildren().setAll(emptyState("Test sonucu burada görünecek.",
                         "Polinomu düzeltip tekrar \"Test et\"e bas."));
             }

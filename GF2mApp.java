@@ -112,8 +112,9 @@ public class GF2mApp {
         int n = A.length, k = A[0].length, p = B[0].length;
         if (B.length != k) {
             throw new IllegalArgumentException(
-                "Boyutlar uyumsuz: A " + n + "x" + k + ", B " + B.length + "x" + p
-                + " (A'nin sutun sayisi B'nin satir sayisina esit olmali).");
+                "Boyutlar uyumsuz: A " + n + "×" + k + ", B " + B.length + "×" + p
+                + ". Çarpım için A'nın sütun sayısı (" + k + ") B'nin satır sayısına (" + B.length
+                + ") eşit olmalı.");
         }
         long[][] C = new long[n][p];
         for (int i = 0; i < n; i++) {
@@ -158,30 +159,72 @@ public class GF2mApp {
 
     /** Polinom / 0x hex / 0b ikilik / onluk girdiyi sayiya cevirir. */
     static long parse(String s) {
-        String t = s.trim().toLowerCase().replace(" ", "");
-        if (t.isEmpty()) throw new IllegalArgumentException("Bos girdi.");
+        String shown = s.trim();
+        String t = superscriptsToCaret(shown.toLowerCase().replaceAll("\\s+", ""));
+        if (t.isEmpty()) throw new IllegalArgumentException("Boş girdi.");
+        if (t.startsWith("-")) throw new IllegalArgumentException("Negatif değer olamaz: \"" + shown + "\"");
+        long v;
         try {
-            if (t.startsWith("0x")) return Long.parseLong(t.substring(2), 16);
-            if (t.startsWith("0b")) return Long.parseLong(t.substring(2), 2);
-            if (t.contains("x")) return parsePoly(t);
-            return Long.parseLong(t);
+            if (t.startsWith("0x")) v = Long.parseLong(t.substring(2), 16);
+            else if (t.startsWith("0b")) v = Long.parseLong(t.substring(2), 2);
+            else if (t.contains("x")) return parsePoly(t);
+            else v = Long.parseLong(t);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Gecersiz girdi: \"" + s.trim() + "\"");
+            throw new IllegalArgumentException("Geçersiz girdi: \"" + shown + "\". Polinom (x^3+x+1), "
+                    + "onaltılık (0xB), ikilik (0b1011) ya da onluk (11) yaz.");
         }
+        if (v < 0 || deg(v) > 62) {
+            throw new IllegalArgumentException("Değer çok büyük: \"" + shown + "\" (en fazla 63 bit).");
+        }
+        return v;
+    }
+
+    /** x⁴ gibi ust simgeleri x^4 bicimine cevirir. */
+    private static String superscriptsToCaret(String t) {
+        String sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+        StringBuilder sb = new StringBuilder();
+        boolean inSup = false;
+        for (char c : t.toCharArray()) {
+            int d = sup.indexOf(c);
+            if (d >= 0) {
+                if (!inSup) sb.append('^');
+                sb.append((char) ('0' + d));
+                inSup = true;
+            } else {
+                sb.append(c);
+                inSup = false;
+            }
+        }
+        return sb.toString();
     }
 
     private static long parsePoly(String t) {
+        if (t.startsWith("+") || t.endsWith("+") || t.contains("++")) {
+            throw new IllegalArgumentException("Polinomda eksik terim var: \"" + t
+                    + "\". Her + işaretinin iki yanında bir terim olmalı.");
+        }
         long r = 0;
         for (String term : t.split("\\+")) {
-            if (term.isEmpty()) throw new IllegalArgumentException("Gecersiz polinom: " + t);
             int e;
             if (term.equals("1")) e = 0;
             else if (term.equals("0")) continue;
             else if (term.equals("x")) e = 1;
-            else if (term.startsWith("x^")) e = Integer.parseInt(term.substring(2));
-            else throw new IllegalArgumentException("Gecersiz terim: " + term);
-            if (e < 0 || e > 62) throw new IllegalArgumentException("Us 0..62 araliginda olmali: " + term);
-            r ^= 1L << e;                 // ayni terim iki kez yazilirsa GF(2)'de birbirini goturur
+            else if (term.startsWith("x^")) {
+                try {
+                    e = Integer.parseInt(term.substring(2));
+                } catch (NumberFormatException ex) {
+                    throw new IllegalArgumentException("Geçersiz üs: \"" + term + "\". Üs bir tam sayı olmalı, örneğin x^3.");
+                }
+            } else {
+                throw new IllegalArgumentException("Geçersiz terim: \"" + term
+                        + "\". GF(2)'de katsayı yalnızca 0 ya da 1 olur; terimleri 1, x ya da x^k biçiminde yaz.");
+            }
+            if (e < 0 || e > 62) throw new IllegalArgumentException("Üs 0 ile 62 arasında olmalı: " + term);
+            if (((r >>> e) & 1) != 0) {
+                throw new IllegalArgumentException("\"" + term + "\" terimi iki kez yazılmış. GF(2)'de "
+                        + term + " + " + term + " = 0 olur; terimi bir kez yaz.");
+            }
+            r |= 1L << e;
         }
         return r;
     }
@@ -267,20 +310,29 @@ public class GF2mApp {
             String[] parts = line.trim().split("[,;\\s]+");
             long[] row = new long[parts.length];
             for (int i = 0; i < parts.length; i++) {
-                row[i] = checkElement(parse(parts[i]), m, name + " matrisindeki " + parts[i]);
+                String where = name + " matrisinin " + (rows.size() + 1) + ". satır " + (i + 1) + ". sütunu";
+                long v;
+                try {
+                    v = parse(parts[i]);
+                } catch (IllegalArgumentException ex) {
+                    throw new IllegalArgumentException(where + ": " + ex.getMessage());
+                }
+                row[i] = checkElement(v, m, where + " (" + parts[i] + ")");
             }
             if (!rows.isEmpty() && rows.get(0).length != row.length) {
-                throw new IllegalArgumentException(name + " matrisinin satirlari esit uzunlukta degil.");
+                throw new IllegalArgumentException(name + " matrisinin satırları eşit uzunlukta değil: 1. satırda "
+                        + rows.get(0).length + ", " + (rows.size() + 1) + ". satırda " + row.length + " eleman var.");
             }
             rows.add(row);
         }
-        if (rows.isEmpty()) throw new IllegalArgumentException(name + " matrisi bos.");
+        if (rows.isEmpty()) throw new IllegalArgumentException(name + " matrisi boş. En az bir satır gir.");
         return rows.toArray(new long[0][]);
     }
 
     static long checkElement(long v, int m, String what) {
         if (v < 0 || deg(v) >= m) {
-            throw new IllegalArgumentException(what + " GF(2^" + m + ") elemani degil (derece < " + m + " olmali).");
+            throw new IllegalArgumentException(what + " GF(2^" + m + ") elemanı değil: derecesi "
+                    + deg(v) + ", ama " + (m - 1) + " veya daha küçük olmalı.");
         }
         return v;
     }
@@ -328,7 +380,7 @@ public class GF2mApp {
         Runnable setPoly = () -> {
             try {
                 long p = parse(polyField.getText());
-                if (deg(p) < 1 || deg(p) > 62) throw new IllegalArgumentException("Derece 1..62 araliginda olmali.");
+                if (deg(p) < 1 || deg(p) > 62) throw new IllegalArgumentException("Derece 1 ile 62 arasında olmalı.");
                 if (!isIrreducible(p)) {
                     error(frame, toPoly(p) + " indirgenebilir bir polinom (Rabin testi).\nLutfen indirgenemez bir polinom girin.");
                     return;
