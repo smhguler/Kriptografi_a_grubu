@@ -179,6 +179,18 @@ public class GF2mApp {
         return v;
     }
 
+    /**
+     * "1011" gibi yalnizca 0/1'den olusan girdi onluk sayi olarak okunur (bin on bir).
+     * Kullanici ikilik yazmak istemis olabilir; hata mesajina bunu hatirlatan bir not ekler.
+     */
+    static String binaryHint(String s) {
+        String t = s.trim();
+        if (t.length() > 1 && t.matches("[01]+")) {
+            return "\nNot: \"" + t + "\" onluk sayı olarak okundu. İkilik yazmak istediysen 0b öneki kullan: 0b" + t;
+        }
+        return "";
+    }
+
     /** x⁴ gibi ust simgeleri x^4 bicimine cevirir. */
     private static String superscriptsToCaret(String t) {
         String sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -368,10 +380,13 @@ public class GF2mApp {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         Font mono = new Font(Font.MONOSPACED, Font.PLAIN, 14);
 
-        // --- Ust panel: polinom girisi ---
+        // --- Ust panel: m ve polinom girisi ---
+        JTextField mField = new JTextField("8", 3);
         JTextField polyField = new JTextField("x^8+x^4+x^3+x+1", 25);
         JButton setBtn = new JButton("Polinomu Ayarla");
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        top.add(new JLabel("m:"));
+        top.add(mField);
         top.add(new JLabel("Indirgenemez polinom f(x):"));
         top.add(polyField);
         top.add(setBtn);
@@ -379,8 +394,19 @@ public class GF2mApp {
 
         Runnable setPoly = () -> {
             try {
+                int mm;
+                try {
+                    mm = Integer.parseInt(mField.getText().trim());
+                } catch (NumberFormatException ex) {
+                    throw new IllegalArgumentException("m pozitif bir tam sayı olmalı.");
+                }
+                if (mm < 1 || mm > 62) throw new IllegalArgumentException("m, 1 ile 62 arasında olmalı.");
                 long p = parse(polyField.getText());
-                if (deg(p) < 1 || deg(p) > 62) throw new IllegalArgumentException("Derece 1 ile 62 arasında olmalı.");
+                if (deg(p) != mm) {
+                    throw new IllegalArgumentException("Uyuşmazlık: m = " + mm + " ama " + toPoly(p)
+                            + " polinomunun derecesi " + deg(p) + ". Polinomun derecesi m olmalı."
+                            + binaryHint(polyField.getText()));
+                }
                 if (!isIrreducible(p)) {
                     error(frame, toPoly(p) + " indirgenebilir bir polinom (Rabin testi).\nLutfen indirgenemez bir polinom girin.");
                     return;
@@ -393,6 +419,7 @@ public class GF2mApp {
         };
         setBtn.addActionListener(e -> setPoly.run());
         polyField.addActionListener(e -> setPoly.run());
+        mField.addActionListener(e -> setPoly.run());
 
         JTabbedPane tabs = new JTabbedPane();
 

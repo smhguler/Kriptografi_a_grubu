@@ -106,7 +106,10 @@ public class GF2mFX extends Application {
         content.getStyleClass().add("content");
 
         Scene scene = new Scene(root, 1240, 820);
-        scene.getStylesheets().add(GF2mFX.class.getResource("gf2m.css").toExternalForm());
+        // IDE'den calistirilirken gf2m.css cikti klasorune kopyalanmamis olabilir; o zaman stilsiz ac.
+        java.net.URL css = GF2mFX.class.getResource("gf2m.css");
+        if (css != null) scene.getStylesheets().add(css.toExternalForm());
+        else System.err.println("Uyari: gf2m.css bulunamadi, arayuz stilsiz acildi.");
         stage.setTitle("GF(2^m) Sonlu Cisim");
         stage.setMinWidth(980);
         stage.setMinHeight(640);
@@ -197,7 +200,8 @@ public class GF2mFX extends Application {
 
     /** Girdi hatasi; hangi kutunun kirmizi cerceve alacagini da tasir. */
     private static class FieldError extends IllegalArgumentException {
-        final TextField where;
+        private static final long serialVersionUID = 1L;
+        final transient TextField where;
         FieldError(TextField where, String msg) {
             super(msg);
             this.where = where;
@@ -236,7 +240,8 @@ public class GF2mFX extends Application {
             if (d != mm) {
                 throw new FieldError(polyInput, "Uyuşmazlık: m = " + mm + " ama f(x) = " + pretty(p)
                         + " polinomunun derecesi " + d + ". GF(2" + sup(mm) + ") için " + mm
-                        + ". dereceden bir polinom gir ya da m'yi " + d + " yap.");
+                        + ". dereceden bir polinom gir ya da m'yi " + d + " yap."
+                        + GF2mApp.binaryHint(polyText));
             }
 
             // --- indirgenemezlik ---
@@ -445,7 +450,7 @@ public class GF2mFX extends Application {
         Label l = new Label(name);
         l.getStyleClass().addAll("input-label", "math");
         l.setLabelFor(field);
-        field.getStyleClass().add("operand-input");
+        addStyle(field, "operand-input");
         field.setPrefColumnCount(16);
         preview.getStyleClass().addAll("preview", "math");
         return new VBox(6, l, field, preview);
@@ -462,15 +467,26 @@ public class GF2mFX extends Application {
                 if (!preview.getStyleClass().contains("preview-bad")) preview.getStyleClass().add("preview-bad");
             }
         };
-        field.textProperty().addListener((o, a, b) -> upd.run());
+        // Sekme her acildiginda bu metot yeniden cagrilir; eski dinleyiciyi kaldir ki birikmesin.
+        Object old = field.getProperties().get("livePreview");
+        if (old instanceof javafx.beans.InvalidationListener l) field.textProperty().removeListener(l);
+        javafx.beans.InvalidationListener listener = o -> upd.run();
+        field.getProperties().put("livePreview", listener);
+        field.textProperty().addListener(listener);
         upd.run();
+    }
+
+    /** Ayni stil sinifini tekrar tekrar eklemez (sekmeler her acilista yeniden kurulur). */
+    private static void addStyle(Node n, String cls) {
+        if (!n.getStyleClass().contains(cls)) n.getStyleClass().add(cls);
     }
 
     private long element(String text, String name) {
         long v = GF2mApp.parse(text);
         if (GF2mApp.deg(v) >= m) {
             throw new IllegalArgumentException(name + " = " + pretty(v) + " bu cismin elemanı değil. "
-                    + "GF(2" + sup(m) + ") elemanlarının derecesi " + (m - 1) + " veya daha küçük olmalı.");
+                    + "GF(2" + sup(m) + ") elemanlarının derecesi " + (m - 1) + " veya daha küçük olmalı."
+                    + GF2mApp.binaryHint(text));
         }
         return v;
     }
@@ -556,8 +572,8 @@ public class GF2mFX extends Application {
     private final TextArea matB = new TextArea("0xD\n0x1\n0x5\n0x4");
 
     private void showMatrix() {
-        matA.getStyleClass().add("matrix-input");
-        matB.getStyleClass().add("matrix-input");
+        addStyle(matA, "matrix-input");
+        addStyle(matB, "matrix-input");
         matA.setPrefRowCount(6);
         matB.setPrefRowCount(6);
         // Altta uzun adim listesi olsa da giris kutulari kuculmesin.
@@ -735,7 +751,7 @@ public class GF2mFX extends Application {
     }
 
     private void showRabin() {
-        rabinIn.getStyleClass().add("operand-input");
+        addStyle(rabinIn, "operand-input");
         rabinIn.setPrefColumnCount(20);
         Label inLabel = new Label("Test edilecek polinom f(x)");
         inLabel.getStyleClass().add("input-label");
