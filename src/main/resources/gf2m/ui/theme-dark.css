@@ -1,0 +1,45 @@
+/* Astryx-aligned Dark Semantic Tokens (JavaFX looked-up colors) */
+.root {
+    -bg-body:           #111112;
+    -bg-surface:        #18181B;
+    -bg-card:           #1F1F23;
+    -bg-popover:        #27272C;
+    -bg-muted:          rgba(255, 255, 255, 0.055);
+    -bg-hover:          rgba(255, 255, 255, 0.08);
+    -bg-pressed:        rgba(255, 255, 255, 0.13);
+
+    -fg-primary:        #EAECEF;
+    -fg-secondary:      #A3AAB4;
+    -fg-muted:          #707782;
+
+    -accent:            #0171E3;
+    -accent-hover:      #1D84EC;
+    -accent-fg:         #4DA6FF;
+    -accent-muted:      rgba(1, 113, 227, 0.18);
+    -accent-border:     rgba(77, 166, 255, 0.55);
+    -on-accent:         #FFFFFF;
+
+    -success:           #22C55E;
+    -success-muted:     rgba(34, 197, 94, 0.14);
+    -success-border:    rgba(34, 197, 94, 0.35);
+
+    -error:             #F5394F;
+    -error-muted:       rgba(245, 57, 79, 0.14);
+    -error-border:      rgba(245, 57, 79, 0.45);
+
+    -warning:           #F2C00B;
+    -warning-muted:     rgba(242, 192, 11, 0.14);
+    -warning-border:    rgba(242, 192, 11, 0.38);
+
+    -border:            rgba(255, 255, 255, 0.09);
+    -border-strong:     rgba(255, 255, 255, 0.18);
+    -scroll-thumb:      rgba(255, 255, 255, 0.18);
+    -scroll-thumb-hover: rgba(255, 255, 255, 0.32);
+
+    -fx-base:           #18181B;
+    -fx-background:     #18181B;
+    -fx-control-inner-background: #1F1F23;
+    -fx-text-background-color: #EAECEF;
+    -fx-focus-color:    #4DA6FF;
+    -fx-faint-focus-color: rgba(77, 166, 255, 0.18);
+}

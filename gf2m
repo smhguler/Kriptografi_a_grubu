@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+OUT="$DIR/out"
+if [[ ! -f "$OUT/gf2m/GF2mCli.class" ]]; then
+    mkdir -p "$OUT"
+    javac -encoding UTF-8 -d "$OUT" "$DIR"/src/main/java/gf2m/*.java
+fi
+exec java -cp "$OUT" gf2m.GF2mCli "$@"

@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+OUT="$DIR/out"
+
+if [[ -n "${JAVAFX_HOME:-}" && -d "$JAVAFX_HOME/lib" ]]; then
+    FX_PATH="$JAVAFX_HOME/lib"
+else
+    M2_FX="$HOME/.m2/repository/org/openjfx"
+    FX_BASE="$M2_FX/javafx-base/21.0.1/javafx-base-21.0.1-linux.jar"
+    FX_GRAPHICS="$M2_FX/javafx-graphics/21.0.1/javafx-graphics-21.0.1-linux.jar"
+    FX_CONTROLS="$M2_FX/javafx-controls/21.0.1/javafx-controls-21.0.1-linux.jar"
+    if [[ ! -f "$FX_BASE" || ! -f "$FX_GRAPHICS" || ! -f "$FX_CONTROLS" ]]; then
+        echo "Hata: JavaFX 21 JAR dosyalari bulunamadi (~/.m2/repository/org/openjfx veya JAVAFX_HOME)." >&2
+        exit 1
+    fi
+    FX_PATH="$FX_BASE:$FX_GRAPHICS:$FX_CONTROLS"
+fi
+
+build_gui() {
+    mkdir -p "$OUT/gf2m/ui"
+    javac -encoding UTF-8 -d "$OUT" "$DIR"/src/main/java/gf2m/*.java
+    javac -encoding UTF-8 --module-path "$FX_PATH" --add-modules javafx.controls,java.desktop \
+        -cp "$OUT" -d "$OUT" "$DIR"/src/main/java/gf2m/ui/*.java
+    cp -- "$DIR"/src/main/resources/gf2m/ui/*.css "$OUT/gf2m/ui/"
+}
+
+if [[ "${1:-}" == "--self-test" ]]; then
+    shift
+    build_gui
+    javac -encoding UTF-8 --module-path "$FX_PATH" --add-modules javafx.controls,java.desktop \
+        -cp "$OUT" -d "$OUT" "$DIR"/src/test/java/gf2m/ui/GF2mGuiTestSuite.java
+    exec java --module-path "$FX_PATH" --add-modules javafx.controls,java.desktop \
+        --enable-native-access=javafx.graphics \
+        -cp "$OUT" gf2m.ui.GF2mGuiTestSuite "$@"
+fi
+
+if [[ "${1:-}" == "--build" ]]; then
+    shift
+    build_gui
+elif [[ ! -f "$OUT/gf2m/ui/GF2mApp.class" ]]; then
+    build_gui
+fi
+
+exec java --module-path "$FX_PATH" --add-modules javafx.controls,java.desktop \
+    --enable-native-access=javafx.graphics \
+    -cp "$OUT" gf2m.ui.GF2mApp "$@"

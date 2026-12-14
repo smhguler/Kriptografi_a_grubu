@@ -1,0 +1,898 @@
+/* Base Structural & Component Styles (pure JavaFX looked-up colors) */
+.root {
+    -fx-font-family: "Geist", "Adwaita Sans", "SansSerif";
+    -fx-font-size: 13px;
+    -fx-background-color: -bg-surface;
+    -fx-text-fill: -fg-primary;
+}
+
+.mono {
+    -fx-font-family: "Geist Mono", "Fira Mono", "Monospace";
+}
+
+/* --- Shell Regions --- */
+.app-shell {
+    -fx-background-color: -bg-surface;
+}
+
+.top-bar {
+    -fx-background-color: -bg-surface;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 16 10 16;
+}
+
+.nav-rail {
+    -fx-background-color: -bg-body;
+    -fx-border-color: transparent -border transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 16 12 16 12;
+}
+
+.workspace-host {
+    -fx-background-color: -bg-surface;
+}
+
+.inspector-pane {
+    -fx-background-color: -bg-body;
+    -fx-border-color: transparent transparent transparent -border;
+    -fx-border-width: 0 0 0 1;
+    -fx-padding: 16;
+}
+
+.section-bar {
+    -fx-background-color: -bg-surface;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 20 12 20;
+}
+
+.bottom-trace-bar {
+    -fx-background-color: -bg-body;
+    -fx-border-color: -border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 12 20 12 20;
+}
+
+/* --- Typography --- */
+.app-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fg-primary;
+}
+
+.app-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fg-muted;
+}
+
+.view-heading {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fg-primary;
+}
+
+.section-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fg-secondary;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fg-secondary;
+}
+
+.muted-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fg-muted;
+}
+
+.hero-value {
+    -fx-font-family: "Geist Mono", "Fira Mono", "Monospace";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fg-primary;
+}
+
+.kv-key {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fg-muted;
+}
+
+.kv-val {
+    -fx-font-family: "Geist Mono", "Fira Mono", "Monospace";
+    -fx-font-size: 12px;
+    -fx-text-fill: -fg-primary;
+}
+
+/* --- Navigation Rail Items --- */
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fg-secondary;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-padding: 9 12 9 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.nav-btn:hover {
+    -fx-background-color: -bg-hover;
+    -fx-text-fill: -fg-primary;
+}
+
+.nav-btn:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.nav-btn:focused {
+    -fx-border-color: -accent-border;
+}
+
+.nav-btn-active {
+    -fx-background-color: -accent-muted;
+    -fx-text-fill: -accent-fg;
+    -fx-font-weight: bold;
+    -fx-border-color: -accent-border;
+}
+
+.nav-btn-active:hover {
+    -fx-background-color: -accent-muted;
+    -fx-text-fill: -accent-fg;
+}
+
+.nav-icon {
+    -fx-fill: -fg-muted;
+}
+
+.nav-btn:hover .nav-icon {
+    -fx-fill: -fg-primary;
+}
+
+.nav-btn-active .nav-icon,
+.nav-btn-active:hover .nav-icon {
+    -fx-fill: -accent-fg;
+}
+
+.shortcut-hint {
+    -fx-font-family: "Geist Mono", "Monospace";
+    -fx-font-size: 10px;
+    -fx-text-fill: -fg-muted;
+    -fx-background-color: -bg-muted;
+    -fx-background-radius: 4;
+    -fx-padding: 2 5 2 5;
+}
+
+/* --- Field Summary Block in Rail --- */
+.summary-panel {
+    -fx-background-color: -bg-surface;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+}
+
+/* --- Buttons (Concentric & Tactile) --- */
+.btn-primary {
+    -fx-background-color: -accent;
+    -fx-text-fill: -on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -accent-hover;
+}
+
+.btn-primary:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.btn-primary:focused {
+    -fx-border-color: -on-accent;
+}
+
+.btn-secondary {
+    -fx-background-color: -bg-card;
+    -fx-text-fill: -fg-primary;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: -bg-hover;
+}
+
+.btn-secondary:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.btn-secondary:focused {
+    -fx-border-color: -accent;
+}
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fg-secondary;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 6 10 6 10;
+    -fx-cursor: hand;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: -bg-hover;
+    -fx-text-fill: -fg-primary;
+}
+
+.btn-ghost:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.btn-ghost:focused {
+    -fx-border-color: -accent-border;
+}
+
+.disclosure-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fg-secondary;
+    -fx-font-size: 12px;
+    -fx-padding: 3 6 3 0;
+    -fx-cursor: hand;
+}
+
+.disclosure-btn:hover {
+    -fx-text-fill: -accent-fg;
+}
+
+.inline-link-btn {
+    -fx-background-color: -bg-muted;
+    -fx-text-fill: -accent-fg;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11.5px;
+    -fx-cursor: hand;
+}
+
+.inline-link-btn:hover {
+    -fx-background-color: -accent-muted;
+    -fx-border-color: -accent-border;
+}
+
+.icon-svg {
+    -fx-fill: -fg-secondary;
+}
+
+.btn-secondary:hover .icon-svg,
+.btn-ghost:hover .icon-svg {
+    -fx-fill: -fg-primary;
+}
+
+/* --- Preset Chips & Segmented Controls (Concentric: outer 10px, pad 3px -> inner 7px) --- */
+.preset-chip {
+    -fx-background-color: -bg-muted;
+    -fx-text-fill: -fg-secondary;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 4 9 4 9;
+    -fx-font-size: 11.5px;
+    -fx-cursor: hand;
+}
+
+.preset-chip:hover {
+    -fx-background-color: -bg-hover;
+    -fx-text-fill: -fg-primary;
+}
+
+.preset-chip-active {
+    -fx-background-color: -accent-muted;
+    -fx-text-fill: -accent-fg;
+    -fx-border-color: -accent-border;
+    -fx-font-weight: bold;
+}
+
+.segmented-group {
+    -fx-background-color: -bg-muted;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 3;
+}
+
+.segmented-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fg-secondary;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.segmented-btn:hover {
+    -fx-text-fill: -fg-primary;
+}
+
+.segmented-btn:selected {
+    -fx-background-color: -bg-surface;
+    -fx-text-fill: -fg-primary;
+    -fx-font-weight: bold;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+}
+
+/* --- Status Pills --- */
+.status-ok {
+    -fx-background-color: -success-muted;
+    -fx-text-fill: -success;
+    -fx-border-color: -success-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+
+.status-err {
+    -fx-background-color: -error-muted;
+    -fx-text-fill: -error;
+    -fx-border-color: -error-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+
+.status-warn {
+    -fx-background-color: -warning-muted;
+    -fx-text-fill: -warning;
+    -fx-border-color: -warning-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+
+/* --- Inputs & Pickers --- */
+.text-field {
+    -fx-background-color: -bg-card;
+    -fx-text-fill: -fg-primary;
+    -fx-prompt-text-fill: -fg-muted;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+
+.text-field:focused {
+    -fx-border-color: -accent;
+    -fx-border-width: 1.5;
+    -fx-background-color: -bg-surface;
+}
+
+.input-error,
+.input-error:focused {
+    -fx-border-color: -error;
+    -fx-background-color: -error-muted;
+}
+
+.menu-button {
+    -fx-background-color: -bg-card;
+    -fx-text-fill: -fg-primary;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 2 6 2 6;
+    -fx-cursor: hand;
+}
+
+.menu-button > .label {
+    -fx-text-fill: -fg-primary;
+}
+
+.menu-button > .arrow-button > .arrow {
+    -fx-background-color: -fg-secondary;
+}
+
+.menu-button:hover {
+    -fx-background-color: -bg-hover;
+}
+
+.context-menu {
+    -fx-background-color: -bg-popover;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+}
+
+.menu-item {
+    -fx-background-radius: 6;
+    -fx-padding: 6 12 6 12;
+}
+
+.menu-item > .label {
+    -fx-text-fill: -fg-primary;
+}
+
+.menu-item:focused,
+.menu-item:hover {
+    -fx-background-color: -accent-muted;
+}
+
+.menu-item:focused > .label,
+.menu-item:hover > .label {
+    -fx-text-fill: -accent-fg;
+}
+
+.spinner {
+    -fx-background-color: -bg-card;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.spinner > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 4 6 4 6;
+    -fx-alignment: CENTER;
+    -fx-font-family: "Geist Mono", "Monospace";
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 3 7 3 7;
+    -fx-cursor: hand;
+}
+
+.spinner .increment-arrow-button:hover,
+.spinner .decrement-arrow-button:hover {
+    -fx-background-color: -bg-hover;
+}
+
+.spinner .increment-arrow,
+.spinner .decrement-arrow {
+    -fx-background-color: -fg-secondary;
+}
+
+/* --- Result Surface & Tonal Panels (no nested card-in-card clutter) --- */
+.tonal-panel {
+    -fx-background-color: -bg-card;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+}
+
+/* --- Bit Strip --- */
+.bit-cell-on {
+    -fx-background-color: -accent-muted;
+    -fx-border-color: -accent-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 4 6 4 6;
+    -fx-min-width: 30;
+    -fx-alignment: CENTER;
+}
+
+.bit-cell-off {
+    -fx-background-color: -bg-surface;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 4 6 4 6;
+    -fx-min-width: 30;
+    -fx-alignment: CENTER;
+}
+
+.bit-digit-on {
+    -fx-font-family: "Geist Mono", "Monospace";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -accent-fg;
+}
+
+.bit-digit-off {
+    -fx-font-family: "Geist Mono", "Monospace";
+    -fx-font-size: 13px;
+    -fx-text-fill: -fg-muted;
+}
+
+.bit-pow {
+    -fx-font-family: "Geist Mono", "Monospace";
+    -fx-font-size: 9.5px;
+    -fx-text-fill: -fg-muted;
+}
+
+/* --- Flat TableView --- */
+.table-view {
+    -fx-background-color: -bg-surface;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -bg-body;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 34px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -fg-secondary;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10 0 10;
+}
+
+.table-view .table-row-cell:filled {
+    -fx-background-color: -bg-surface;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-border-width: 0 0 0.5 0;
+    -fx-cell-size: 32px;
+}
+
+.table-view .table-row-cell:filled:odd {
+    -fx-background-color: -bg-card;
+}
+
+.table-view .table-row-cell:filled:hover {
+    -fx-background-color: -bg-hover;
+}
+
+.table-view .table-row-cell:filled:selected {
+    -fx-background-color: -accent-muted;
+}
+
+.table-view .table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-cell-size: 32px;
+}
+
+.table-view .table-row-cell:empty:hover {
+    -fx-background-color: transparent;
+}
+
+.table-view .table-cell {
+    -fx-font-family: "Geist Mono", "Monospace";
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -fg-primary;
+    -fx-padding: 0 10 0 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: -accent-fg;
+    -fx-font-weight: bold;
+}
+
+/* --- ListView (Multiply History) --- */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fg-primary;
+    -fx-background-radius: 7;
+    -fx-padding: 7 10 7 10;
+    -fx-cursor: hand;
+}
+
+.list-view .list-cell:filled:hover {
+    -fx-background-color: -bg-hover;
+}
+
+.list-view .list-cell:filled:selected {
+    -fx-background-color: -accent-muted;
+    -fx-text-fill: -accent-fg;
+}
+
+/* --- Matrix Workbench --- */
+.matrix-bracket {
+    -fx-border-color: transparent -border-strong transparent -border-strong;
+    -fx-border-width: 0 2 0 2;
+    -fx-border-radius: 8;
+    -fx-background-color: -bg-card;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+
+.matrix-cell {
+    -fx-font-family: "Geist Mono", "Monospace";
+    -fx-font-size: 12.5px;
+    -fx-alignment: CENTER;
+    -fx-background-color: -bg-surface;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 5 6 5 6;
+}
+
+.matrix-cell:focused {
+    -fx-border-color: -accent;
+    -fx-border-width: 1.5;
+}
+
+.matrix-cell-highlight {
+    -fx-background-color: -accent-muted;
+    -fx-border-color: -accent-border;
+    -fx-text-fill: -accent-fg;
+}
+
+.matrix-cell-error,
+.matrix-cell-error:focused {
+    -fx-background-color: -error-muted;
+    -fx-border-color: -error;
+    -fx-text-fill: -error;
+}
+
+.matrix-cell-result {
+    -fx-font-family: "Geist Mono", "Monospace";
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-background-color: -bg-surface;
+    -fx-text-fill: -fg-primary;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 5 8 5 8;
+    -fx-cursor: hand;
+}
+
+.matrix-cell-result:hover {
+    -fx-border-color: -accent-border;
+    -fx-background-color: -bg-hover;
+}
+
+.matrix-cell-active {
+    -fx-background-color: -accent-muted;
+    -fx-border-color: -accent;
+    -fx-border-width: 1.5;
+    -fx-text-fill: -accent-fg;
+}
+
+.matrix-op-glyph {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fg-muted;
+}
+
+/* --- Clean ProgressBar & ScrollBars --- */
+.progress-bar > .track {
+    -fx-background-color: -bg-muted;
+    -fx-background-radius: 4;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -accent;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 8;
+}
+
+.scroll-bar:horizontal {
+    -fx-pref-height: 8;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -scroll-thumb;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -scroll-thumb-hover;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button,
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-padding: 0;
+    -fx-opacity: 0;
+}
+
+/* --- 4-Step Staged Workflow Shell --- */
+.stepper-header {
+    -fx-background-color: -bg-surface;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 20 10 20;
+}
+
+.context-strip {
+    -fx-background-color: -bg-body;
+    -fx-border-color: transparent transparent -border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 7 20 7 20;
+}
+
+.stepper-footer {
+    -fx-background-color: -bg-body;
+    -fx-border-color: -border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 10 20 10 20;
+}
+
+.step-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fg-secondary;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-padding: 5 11 5 7;
+    -fx-cursor: hand;
+    -fx-font-size: 12.5px;
+}
+
+.step-btn:hover {
+    -fx-background-color: -bg-hover;
+    -fx-text-fill: -fg-primary;
+}
+
+.step-btn:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.step-btn:disabled {
+    -fx-opacity: 0.42;
+    -fx-cursor: default;
+}
+
+.step-btn-active {
+    -fx-background-color: -accent-muted;
+    -fx-border-color: -accent-border;
+    -fx-text-fill: -accent-fg;
+    -fx-font-weight: bold;
+}
+
+.step-btn-active:hover {
+    -fx-background-color: -accent-muted;
+    -fx-text-fill: -accent-fg;
+}
+
+.step-btn-done {
+    -fx-text-fill: -fg-primary;
+}
+
+.step-num {
+    -fx-min-width: 22;
+    -fx-min-height: 22;
+    -fx-max-width: 22;
+    -fx-max-height: 22;
+    -fx-alignment: CENTER;
+    -fx-background-color: -bg-muted;
+    -fx-border-color: -border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 11;
+    -fx-border-radius: 11;
+    -fx-font-family: "Geist Mono", "Monospace";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fg-secondary;
+}
+
+.step-num-active {
+    -fx-background-color: -accent;
+    -fx-border-color: -accent;
+    -fx-text-fill: -on-accent;
+}
+
+.step-num-done {
+    -fx-background-color: -success-muted;
+    -fx-border-color: -success-border;
+    -fx-text-fill: -success;
+}
+
+.step-connector {
+    -fx-background-color: -border-strong;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+    -fx-pref-width: 20;
+}
+
+.wizard-card {
+    -fx-background-color: -bg-card;
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 24;
+}
+
+.wizard-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fg-primary;
+}
+
+.poly-hero-input {
+    -fx-font-family: "Geist Mono", "Fira Mono", "Monospace";
+    -fx-font-size: 15px;
+    -fx-padding: 10 12 10 12;
+}
+
